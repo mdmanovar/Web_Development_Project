@@ -1,24 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Calculator</title>
-  <link rel="stylesheet" href="style.css">
+    <title>My Calculator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Simple Calculator</h1>
-    <input type="number" id="num1" placeholder="First number" aria-label="First number">
-    <input type="number" id="num2" placeholder="Second number" aria-label="Second number">
-    <div>
-      <button onclick="calculate('+')">Add</button>
-      <button onclick="calculate('-')">Subtract</button>
-      <button onclick="calculate('*')">Multiply</button>
-      <button onclick="calculate('/')">Divide</button>
+
+<div class="calculator">
+
+    <h2>Simple Calculator</h2>
+    <p class="subtitle">Perform Basic Calculations</p>
+
+    <input type="number" id="num1"
+    placeholder="Enter First Number">
+
+    <input type="number" id="num2"
+    placeholder="Enter Second Number">
+
+    <div class="buttons">
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">−</button>
+        <button onclick="calculate('*')">×</button>
+        <button onclick="calculate('/')">÷</button>
     </div>
-    <p id="result" aria-live="polite">Result:</p>
-  </main>
-  <script src="script.js"></script>
+
+    <div class="result-box">
+        <p>Your Result</p>
+        <h2 id="result">0</h2>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

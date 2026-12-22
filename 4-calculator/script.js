@@ -1,24 +1,25 @@
-function calculate(op) {
-  const a = document.getElementById("num1").value;
-  const b = document.getElementById("num2").value;
-  const output = document.getElementById("result");
+function calculate(operator) {
 
-  if (a === "" || b === "") {
-    output.textContent = "Please enter both numbers";
-    return;
-  }
+    let a = parseFloat(document.getElementById("num1").value);
+    let b = parseFloat(document.getElementById("num2").value);
 
-  const x = Number(a);
-  const y = Number(b);
-  let result;
+    let result;
 
-  if (op === "+") result = x + y;
-  else if (op === "-") result = x - y;
-  else if (op === "*") result = x * y;
-  else if (y === 0) {
-    output.textContent = "Cannot divide by zero";
-    return;
-  } else result = x / y;
+    if (isNaN(a) || isNaN(b)) {
+        result = "Enter both numbers";
+    }
+    else if (operator === "+") {
+        result = a + b;
+    }
+    else if (operator === "-") {
+        result = a - b;
+    }
+    else if (operator === "*") {
+        result = a * b;
+    }
+    else if (operator === "/") {
+        result = b === 0 ? "Cannot divide by zero" : a / b;
+    }
 
-  output.textContent = "Result: " + result;
+    document.getElementById("result").innerText = result;
 }

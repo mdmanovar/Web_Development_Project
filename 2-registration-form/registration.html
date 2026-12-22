@@ -1,38 +1,265 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Registration</title>
-</head>
-<body>
-  <h1>Student Registration Form</h1>
-  <form onsubmit="alert('Form submitted successfully'); return false;">
-    <p><label>Name: <input type="text" name="name" required></label></p>
-    <p><label>Email: <input type="email" name="email" required></label></p>
-    <p><label>Phone: <input type="tel" name="phone" pattern="[0-9]{10}" title="10 digit number" required></label></p>
-    <p><label>Date of birth: <input type="date" name="dob" required></label></p>
-    <p>Gender:
-      <label><input type="radio" name="gender" value="male" required> Male</label>
-      <label><input type="radio" name="gender" value="female"> Female</label>
-      <label><input type="radio" name="gender" value="other"> Other</label>
-    </p>
-    <p><label>Course:
-      <select name="course" required>
-        <option value="">Select course</option>
-        <option>BCA</option>
-        <option>B.Tech CSE</option>
-        <option>B.Sc IT</option>
-      </select></label></p>
-    <button type="submit">Submit</button>
-  </form>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
 
-  <h2>Students</h2>
-  <table border="1" cellpadding="8" cellspacing="0">
-    <tr><th>Name</th><th>Roll number</th><th>Course</th></tr>
-    <tr><td>Aman Verma</td><td>101</td><td>BCA</td></tr>
-    <tr><td>Priya Sahu</td><td>102</td><td>B.Tech CSE</td></tr>
-    <tr><td>Rahul Patel</td><td>103</td><td>B.Sc IT</td></tr>
-  </table>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #87CEEB, #dff6ff);
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #075985;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 5px rgba(2, 132, 199, 0.2);
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .options label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        .options input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #075985;
+        }
+
+        h2 {
+            color: #075985;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 13px;
+            text-align: center;
+        }
+
+        th {
+            background: #0284c7;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f0f9ff;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 9px 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration Form</h1>
+        <p class="subtitle">Fill in your details to register</p>
+
+        <form>
+
+            <!-- Student Name -->
+            <div class="form-group">
+                <label for="name">Student Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your full name" required>
+            </div>
+
+            <!-- Email and Phone -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                        placeholder="Enter phone number" required>
+                </div>
+
+            </div>
+
+            <!-- Date of Birth and Course -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Select Course</label>
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label>Gender</label>
+
+                <div class="options">
+                    <label>
+                        <input type="radio" name="gender"
+                            value="Male" required>
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender"
+                            value="Female">
+                        Female
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit Registration</button>
+
+        </form>
+
+        <!-- Student Table -->
+        <h2>Registered Students</h2>
+
+        <table>
+            <tr>
+                <th>Roll No.</th>
+                <th>Student Name</th>
+                <th>Course</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Rahul Kumar</td>
+                <td>B.Tech</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Priya Sharma</td>
+                <td>BCA</td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Aman Singh</td>
+                <td>B.Tech</td>
+            </tr>
+        </table>
+
+    </div>
+
 </body>
 </html>

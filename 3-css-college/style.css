@@ -1,10 +1,107 @@
-body { margin: 0; font-family: Verdana, sans-serif; background: #eef6f6; color: #17292f; line-height: 1.6; }
-header { background: #12474f; color: white; text-align: center; padding: 20px; font-family: Georgia, serif; }
-nav { background: #1d6b73; text-align: center; padding: 12px; }
-nav a { color: white; text-decoration: none; margin: 0 8px; padding: 6px 12px; border-radius: 4px; }
-nav a:hover, nav a:focus { background: #ffd166; color: #17292f; }
-section { text-align: center; padding: 30px 16px; }
-h2 { font-family: Georgia, serif; }
-.courses { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
-.box { background: white; border: 3px solid #1d6b73; border-radius: 8px; padding: 30px; width: 180px; font-weight: bold; }
-footer { background: #12474f; color: white; text-align: center; padding: 14px; }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #26344a;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+nav {
+    background: #244a7c;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+    background: #dce9fa;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #2457a6;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #172b4d;
+}
+
+.course-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.course {
+    background: white;
+    padding: 25px;
+    width: 250px;
+    border-radius: 10px;
+    border: 1px solid #d9e1ec;
+    box-shadow: 0 3px 10px #00000010;
+    transition: 0.3s;
+}
+
+.course:hover {
+    transform: translateY(-5px);
+    background: #eaf1fc;
+}
+
+.course h3 {
+    color: #2457a6;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
